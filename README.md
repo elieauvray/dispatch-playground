@@ -11,7 +11,7 @@ The UI uses a dark, high-contrast theme inspired by Upsun: Space Grotesk type (l
 
 ## Local development
 
-Requirements: Node.js 26 (`.nvmrc` pins 26.12.1 for local development) and a
+Requirements: Node.js 26 (`.nvmrc` pins 26.15.1 for local development) and a
 PostgreSQL database. On Upsun, the `nodejs:26` image provides the latest 26.x
 patch release.
 
@@ -73,3 +73,17 @@ git push upsun main
 On each deployment the build hook runs `npm ci` and the deploy hook runs
 `npm run migrate`, which applies every `.sql` file in `migrations/` in filename
 order. The migrations are idempotent, so re-running them is safe.
+
+### Picking up runtime security patches
+
+The `nodejs:26` image is a floating tag, so Node.js security patches reach the
+app through a **redeploy**, not through a change in this repository. After Upsun
+announces a patched image, redeploy every environment (production, staging and
+previews), for example:
+
+```bash
+upsun redeploy -e <environment>
+```
+
+If the project has a maintenance window, trigger a maintenance redeploy or wait
+for the next window.
